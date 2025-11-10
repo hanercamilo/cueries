@@ -1,0 +1,46 @@
+{
+  "id": "cueries/index.html",
+  "name": "Cueries",
+  "short_name": "Cueries",
+  "description": "Odata queries application.",
+  "start_url": "/Cueries/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4FAEF9",
+  "orientation": "portrait",
+  "lang": "es-CO",
+  "scope": "/Cueries",
+  "icons": [
+    {
+      "src": "favicons/cueries-96.png",
+      "type": "image/png",
+      "sizes": "96x96"
+    },
+    {
+      "src": "favicons/cueries-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "favicons/cueries-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/mobile-home.png",
+      "sizes": "360x720",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Inicio en móvil"
+    },
+    {
+      "src": "screenshots/desktop-home.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Inicio en escritorio"
+    }
+  ]
+}

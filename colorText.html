@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body,
+      main {
+        height: 100%;
+      }
+
+      body {
+        background-color: #334;
+        margin: 0;
+      }
+
+      main {
+        display: grid;
+        place-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .display,
+      .input {
+        font: bold 12.5vh monospace;
+        left: 0;
+        line-height: 1;
+        overflow: hidden;
+        padding: 1em;
+        position: absolute;
+        right: 0;
+        text-align: center;
+        white-space: pre-wrap;
+        width: 100%;
+      }
+
+      .display {
+        color: yellow;
+        color: transparent;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+      }
+      .display span {
+        position: relative;
+      }
+      .display span::before {
+        content: attr(data-letter);
+        color: blue;
+        position: absolute;
+        filter: drop-shadow(1vh 1vh 0 rgba(0, 0, 0, 0.8));
+      }
+      .display span:nth-child(2n)::before {
+        transform: rotate(5deg);
+      }
+      .display span:nth-child(3n)::before {
+        transform: rotate(-5deg);
+      }
+
+      .input {
+        caret-color: white;
+        color: transparent;
+      }
+      .input:focus {
+        outline: none;
+      }
+
+      .space {
+        letter-spacing: -0.06em;
+      }
+
+      .word {
+        display: block;
+      }
+
+      .color-1::before {
+        color: #ff8f57 !important;
+      }
+
+      .color-2::before {
+        color: #c7ff57 !important;
+      }
+
+      .color-3::before {
+        color: #57ff8f !important;
+      }
+
+      .color-4::before {
+        color: #57c7ff !important;
+      }
+
+      .color-5::before {
+        color: #8f57ff !important;
+      }
+
+      .color-6::before {
+        color: #ff57c7 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="display" id="display"></div>
+      <div class="input" contenteditable="true" id="input"></div>
+    </main>
+
+    <script>
+      const random = (max) => {
+        return Math.floor(Math.random() * Math.floor(max));
+      };
+
+      const display = document.getElementById('display');
+      const input = document.getElementById('input');
+
+      const update = (e) => {
+        let w = e.target.innerText;
+        display.innerHTML = '';
+        w.split(' ').forEach((word, i) => {
+          const wordElement = document.createElement('span');
+          wordElement.className = 'word';
+          wordElement.dataset.word = word;
+
+          word.split('').forEach((letter) => {
+            const letterElement = document.createElement('span');
+            letterElement.className = `letter ${bg()}`;
+            letterElement.dataset.letter = letter;
+            letterElement.textContent = letter;
+            wordElement.appendChild(letterElement);
+          });
+
+          display.appendChild(wordElement);
+
+          if (i !== w.split(' ').length - 1) {
+            const spaceElement = document.createElement('span');
+            spaceElement.className = 'space';
+            spaceElement.innerHTML = '&nbsp;';
+            display.appendChild(spaceElement);
+          }
+        });
+      };
+
+      const bg = () => {
+        return `color-${random(6) + 1}`;
+      };
+
+      input.addEventListener('input', update);
+      input.innerText = 'hello - select all and clear before typing pls n thks';
+      update({ target: input });
+    </script>
+  </body>
+</html>
